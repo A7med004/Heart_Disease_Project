@@ -1,0 +1,63 @@
+# Ngrok Setup for Heart Disease Prediction App
+
+## Prerequisites
+1. Install ngrok: https://ngrok.com/download
+2. Sign up for a free ngrok account
+3. Get your authtoken from the ngrok dashboard
+
+## Setup Instructions
+
+### 1. Install ngrok
+Download and install ngrok from the official website or use package managers:
+- Windows: Download from https://ngrok.com/download
+- Or use chocolatey: `choco install ngrok`
+- Or use winget: `winget install ngrok.ngrok`
+
+### 2. Authenticate ngrok
+```bash
+ngrok config add-authtoken YOUR_AUTHTOKEN_HERE
+```
+
+### 3. Run the Streamlit app
+```bash
+cd Heart_Disease_Project
+streamlit run ui/app.py
+```
+
+### 4. In a new terminal, expose the app
+```bash
+ngrok http 8501
+```
+
+### 5. Access your app
+- Local: http://localhost:8501
+- Public: Use the ngrok URL provided (e.g., https://abc123.ngrok.io)
+
+## Alternative: Using pyngrok (Python package)
+```python
+from pyngrok import ngrok
+import subprocess
+import time
+
+# Start Streamlit in background
+process = subprocess.Popen(['streamlit', 'run', 'ui/app.py'])
+
+# Wait for Streamlit to start
+time.sleep(3)
+
+# Create ngrok tunnel
+public_url = ngrok.connect(8501)
+print(f"Public URL: {public_url}")
+```
+
+## Security Notes
+- The free ngrok plan has session limits
+- For production, consider using ngrok's paid plans
+- Always use HTTPS in production
+- Consider implementing authentication for sensitive health data
+
+## Troubleshooting
+- If port 8501 is busy, change the Streamlit port: `streamlit run ui/app.py --server.port 8502`
+- Update ngrok command accordingly: `ngrok http 8502`
+- Check ngrok status: `ngrok status`
+
